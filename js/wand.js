@@ -13,13 +13,18 @@ function load(name) {
 
 function draw(frame, strip, index, lit) {
   const canvas = document.createElement('canvas');
-  canvas.width = 256;
-  canvas.height = 200;
+  canvas.width = 128;
+  canvas.height = 128;
   const ctx = canvas.getContext('2d');
   ctx.scale(4, 4);
-  ctx.drawImage(frame, 0, 0, 64, 50);
+  // Isolate the six-point silver bezel from the original wand.
   ctx.save();
-  ctx.translate(47, 16);
+  ctx.translate(-31, 0);
+  ctx.clip(new Path2D('M44.7 0 L50.7 6 L59.6 5.8 L57.6 14.5 L62 21.8 L53.6 24 L49.3 32 L43.5 26.2 L34.6 26.4 L36.6 17.5 L32 10.4 L40.3 7.7 Z'));
+  ctx.drawImage(frame, 0, 0, 64, 50);
+  ctx.restore();
+  ctx.save();
+  ctx.translate(16, 16);
   const star = new Path2D();
   const corners = Array.from({ length: 12 }, (_, i) => {
     const a = (i * 30 - 99) * Math.PI / 180;
@@ -49,12 +54,12 @@ function draw(frame, strip, index, lit) {
   }
   ctx.restore();
   const small = document.createElement('canvas');
-  small.width = 64;
-  small.height = 50;
+  small.width = 32;
+  small.height = 32;
   const target = small.getContext('2d');
   target.imageSmoothingQuality = 'high';
-  target.drawImage(canvas, 0, 0, 64, 50);
-  return 'url(' + small.toDataURL() + ') 47 16, auto';
+  target.drawImage(canvas, 0, 0, 32, 32);
+  return 'url(' + small.toDataURL() + ') 16 16, auto';
 }
 
 let current;

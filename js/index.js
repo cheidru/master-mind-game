@@ -3,13 +3,14 @@ import { LEVELS, MAX_ATTEMPTS, createRound, evaluateGuess, submitGuess, scoreRou
 
 const STRINGS = {
   ru: {
+    menu: 'Меню', pin: 'Закрепить на главном экране', levelPanel: 'Уровни и рекорды', guidePanel: 'Материалы и правила',
     skip: 'К игре', settings: 'Настройки', how: 'Как играть',
     difficulty: 'Ваш уровень', levels: ['Разминка', 'Исследователь', 'Классика', 'Стратег', 'Мастер'],
     levelDetail: (p, c) => `${p} ячейки · ${c} материала`, levelDetailLong: (p, c) => `${p} ячеек · ${c} материала`,
     stats: 'Личный рекорд', points: 'баллов', wins: 'Побед', streak: 'Подряд', saved: 'Прогресс сохранён в браузере',
     unsaved: 'Сохранение недоступно. Играйте в этой вкладке.', level: 'УР.',
     newGame: 'Новая игра', secret: 'Секретный код', hidden: 'Пока это тайна', revealed: 'Вот и разгадка',
-    attempts: 'ПОПЫТКИ', feedback: 'СОВПАДЕНИЯ', board: 'Игровое поле', exactShort: 'Материал и место', misplacedShort: 'Только материал',
+    attempts: 'ПОПЫТКИ', feedback: 'СОВПАДЕНИЯ', board: 'Игровое поле', exactShort: 'Материал на месте', misplacedShort: 'Материал в другом месте', missShort: 'Нет совпадения',
     palette: 'Выберите материал', check: 'Проверить', inputHint: 'Выберите материал и нажмите на одну или несколько ячеек.',
     paintHint: color => `«${color}» · Можно заполнить несколько ячеек.`,
     readyHint: 'Ряд заполнен. Проверьте его или замените шарики.',
@@ -19,7 +20,7 @@ const STRINGS = {
     step1: 'Выберите шарик и нажмите на нужные ячейки. Материалы могут повторяться.', step2Title: 'Проверьте догадку',
     step2: 'Угадайте код за семь попыток. Точки справа покажут совпадения.', step3Title: 'Найдите точный код',
     step3: 'Меняйте сочетание с учётом подсказок. У вас семь попыток.', example: 'НАПРИМЕР',
-    exampleText: 'Два шарика на своих местах.<br>Ещё один — на другом.', feedbackNote: 'Порядок точек не связан с порядком материалов в коде.',
+    exampleText: 'Два шарика на своих местах.<br>Ещё один — на другом.', feedbackNote: 'Порядок точек не указывает, какие ячейки совпали.',
     welcome: 'ЗНАКОМЬТЕСЬ, MASTER MIND', helpTitle: 'Разгадайте код за 7 попыток',
     helpIntro: 'Компьютер загадал сочетание материалов. Выберите шарик, затем нажмите на одну или несколько ячеек. Меняйте наборы в меню «Оформление». Попытки и подсказки сохранятся. Заполните ряд и нажмите «Проверить».',
     helpExact: 'Тёмная точка означает, что материал и позиция совпали.', helpMisplaced: 'Контурная точка означает, что материал есть в другом месте.',
@@ -27,12 +28,12 @@ const STRINGS = {
     helpScore: 'Начните с разных материалов. Победа с первой попытки — 700 баллов, каждая следующая попытка уменьшает награду на 100.',
     helpKeys: 'Клавиатура: 1–4 — выбрать материал, ← → — выбрать ячейку, пробел — заполнить, Backspace — стереть, Enter — проверить. Tab — перейти к кнопкам.',
     letsPlay: 'Всё понятно, играть', close: 'Закрыть', pause: 'НЕБОЛЬШАЯ ПАУЗА', continue: 'Продолжить игру',
-    round: n => `Попытка ${n} из ${MAX_ATTEMPTS}`, done: 'Раунд завершён', fill: (n, p) => `${n} из ${p} заполнено`,
+    round: n => `Попытка ${n} из ${MAX_ATTEMPTS}`, done: 'Раунд завершён',
     empty: 'пусто',
     slot: (i, color) => `Ячейка ${i}: ${color}. Поставить шарик`, guess: n => `Попытка ${n}`,
     chooseFirst: 'Сначала выберите материал.', colorChosen: color => `«${color}». Нажмите на нужные ячейки.`,
     feedbackText: (exact, misplaced) => `Материал и место: ${exact}. Только материал: ${misplaced}.`,
-    selected: (i, color) => `Ячейка ${i}: ${color}.`, erased: i => `Ячейка ${i} очищена.`, erase: 'Стереть выбранную или последнюю ячейку (Backspace)',
+    selected: (i, color) => `Ячейка ${i}: ${color}.`, erased: i => `Ячейка ${i} очищена.`,
     soundOn: 'Выключить звуки', soundOff: 'Включить звуки', soundError: 'Звук недоступен в этом браузере.',
     resetTitle: 'Начать с чистого листа?', resetDescription: 'Текущая попытка и история этого раунда будут сброшены. Ваши рекорды сохранятся.',
     resetAction: 'Начать заново', switchTitle: 'Попробовать другой уровень?', switchDescription: 'Текущий раунд будет сброшен. На новом уровне начнётся новая игра.', switchAction: 'Сменить уровень',
@@ -44,20 +45,21 @@ const STRINGS = {
     incomplete: 'Сначала заполните все ячейки.', title: 'Master Mind — игра на логику',
   },
   en: {
+    menu: 'Menu', pin: 'Pin to the main screen', levelPanel: 'Levels and records', guidePanel: 'Materials and rules',
     skip: 'Skip to game', settings: 'Settings', how: 'How to play',
     difficulty: 'Your challenge', levels: ['Warm-up', 'Explorer', 'Classic', 'Strategist', 'Master'],
     levelDetail: (p, c) => `${p} slots · ${c} materials`, levelDetailLong: (p, c) => `${p} slots · ${c} materials`,
     stats: 'Personal best', points: 'points', wins: 'Wins', streak: 'Win streak', saved: 'Progress saved in this browser',
     unsaved: 'Storage unavailable. Play in this tab.', level: 'LVL', sideNote: 'Take your time. Even a wrong<br>guess is a useful clue.',
     newGame: 'New game', secret: 'Secret code', hidden: 'A mystery for now', revealed: 'Mystery solved',
-    attempts: 'YOUR GUESSES', feedback: 'MATCHES', board: 'Game board', exactShort: 'Material & position', misplacedShort: 'Material only',
+    attempts: 'YOUR GUESSES', feedback: 'MATCHES', board: 'Game board', exactShort: 'Right material and slot', misplacedShort: 'Right material, wrong slot', missShort: 'No match',
     palette: 'Pick a material', check: 'Check guess', inputHint: 'Pick a material, then tap one or more slots.', readyHint: 'Your guess is ready. Check it or replace any marble.',
     paintHint: color => `${color} selected. Fill as many slots as you like.`,
     keyboardHint: '<kbd>1–4</kbd> material <kbd>← →</kbd> slot <kbd>Space</kbd> fill <kbd>Enter</kbd> check', giveUp: 'Reveal code', again: 'Play again', next: 'Next level →',
     guideTitle: 'Simple rules.<br>Your discovery.', step1Title: 'Build a combination', step1: 'Pick a marble and tap one or more slots. Materials can repeat.',
     step2Title: 'Check your guess', step2: 'Crack the code in seven guesses. Dots on the right show matches.',
     step3Title: 'Find the exact code', step3: 'Use the clues to refine your next guess. You have seven attempts.', example: 'FOR EXAMPLE',
-    exampleText: 'Two marbles in the right place.<br>One more in a different place.', feedbackNote: 'The order of the dots does not match the order of materials in the code.',
+    exampleText: 'Two marbles in the right place.<br>One more in a different place.', feedbackNote: 'The order of the dots does not tell you which slots matched.',
     welcome: 'MEET MASTER MIND', helpTitle: 'Crack the code in 7 attempts',
     helpIntro: 'The computer has picked a secret combination. Pick a material from the palette, then click one or more slots. Switch sets in Appearance. Guesses and clues stay the same. Complete the row and select “Check guess”.',
     helpExact: 'Dark dot: right material, right position.', helpMisplaced: 'Hollow dot: right material, wrong position.', helpMiss: 'Gray dot: no match.',
@@ -65,11 +67,11 @@ const STRINGS = {
     helpScore: 'Try different materials to start. A first-guess win earns 700 points. Each additional attempt reduces the reward by 100.',
     helpKeys: 'Keyboard: 1–4 to select a material, ← → to select a slot, Space to fill, Backspace to erase, Enter to check. Tab to move between buttons.',
     letsPlay: 'Got it, let’s play', close: 'Close', pause: 'A LITTLE PAUSE', continue: 'Keep playing',
-    round: n => `Attempt ${n} of ${MAX_ATTEMPTS}`, done: 'Round complete', fill: (n, p) => `${n} of ${p} filled`,
+    round: n => `Attempt ${n} of ${MAX_ATTEMPTS}`, done: 'Round complete',
     empty: 'empty', slot: (i, color) => `Slot ${i}: ${color}. Place a marble`, guess: n => `Attempt ${n}`,
     chooseFirst: 'Pick a material from the palette first.', colorChosen: color => `${color} selected. Click one or more slots.`,
     feedbackText: (exact, misplaced) => `Material and position: ${exact}. Material only: ${misplaced}.`, selected: (i, color) => `Slot ${i}: ${color}.`,
-    erased: i => `Slot ${i} cleared.`, erase: 'Erase selected or last slot (Backspace)', soundOn: 'Mute sounds', soundOff: 'Enable sounds', soundError: 'Sound is unavailable in this browser.',
+    erased: i => `Slot ${i} cleared.`, soundOn: 'Mute sounds', soundOff: 'Enable sounds', soundError: 'Sound is unavailable in this browser.',
     resetTitle: 'Start with a clean slate?', resetDescription: 'Your current guess and round history will be reset. Your personal records will be kept.', resetAction: 'Start over',
     switchTitle: 'Try a different challenge?', switchDescription: 'Your current round will be reset. A new game will start on the selected level.', switchAction: 'Change level',
     revealTitle: 'Reveal the secret code?', revealDescription: 'This round will end with no points and your win streak will reset. You can try a new code right away.', revealAction: 'Reveal code',
@@ -93,6 +95,7 @@ let round = isValidRound(stored?.round) ? stored.round : createRound(2);
 let stats = statsValid(stored?.stats) ? stored.stats : initialStats();
 let language = stored?.language === 'en' ? 'en' : 'ru';
 let soundEnabled = stored?.soundEnabled === true;
+const pins = { levels: stored?.pins?.levels === true, guide: stored?.pins?.guide === true };
 let selectedColor = Number.isInteger(stored?.selectedColor) && stored.selectedColor >= 0 && stored.selectedColor < LEVELS[round.level].colors ? stored.selectedColor : null;
 let selected = Math.max(0, round.draft.indexOf(null));
 let pendingAction = null;
@@ -103,7 +106,7 @@ const icon = name => `<svg class="icon" aria-hidden="true"><use href="#i-${name}
 
 function save() {
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify({ round, stats, language, soundEnabled, selectedColor }));
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ round, stats, language, soundEnabled, selectedColor, pins }));
     storageAvailable = true;
   } catch { storageAvailable = false; }
   $('#saved-note').textContent = t(storageAvailable ? 'saved' : 'unsaved');
@@ -167,7 +170,7 @@ function render() {
   const focused = document.activeElement?.dataset.focus;
   const { positions, colors } = LEVELS[round.level];
   const playing = round.status === 'playing';
-  const count = round.draft.filter(color => color !== null).length;
+  const ready = !round.draft.includes(null);
   studio.update(selectedColor);
   $('#game').dataset.positions = positions;
   $('#levels').innerHTML = LEVELS.map((level, index) => `<button class="level-button" data-level="${index}" data-focus="level-${index}" aria-pressed="${round.level === index}"><span class="level-icon" aria-hidden="true">${[0, 1, 2, 3].map(bar => `<i class="${bar > Math.min(index, 3) ? 'off' : ''}"></i>`).join('')}</span><span class="level-copy"><strong>${t('levels')[index]}</strong><small>${t(level.positions > 4 ? 'levelDetailLong' : 'levelDetail')(level.positions, level.colors)}</small></span>${round.level === index ? icon('check') : ''}</button>`).join('');
@@ -192,12 +195,8 @@ function render() {
   board.scrollTop = currentRow ? Math.max(0, currentRow.offsetTop + currentRow.offsetHeight - board.clientHeight + 8) : 0;
   $('#palette').innerHTML = Array.from({ length: colors }, (_, color) => `<button class="palette-button" data-color="${color}" data-focus="palette-${color}" aria-label="${studio.names()[color]}" aria-pressed="${selectedColor === color}" style="--palette-color:var(--c${color})" title="${studio.names()[color]}"><span class="peg filled color-${color}" style="--peg-color:var(--c${color})" aria-hidden="true"></span></button>`).join('');
   $('#composer').hidden = !playing;
-  $('#check-button').disabled = !playing || count !== positions;
-  $('#erase-button').disabled = !playing || count === 0;
-  $('#erase-button').setAttribute('aria-label', t('erase'));
-  $('#erase-button').title = t('erase');
-  $('#fill-count').textContent = t('fill')(count, positions);
-  $('#input-hint').textContent = count === positions ? t('readyHint') : selectedColor === null ? t('inputHint') : t('paintHint')(studio.names()[selectedColor]);
+  $('#check-button').disabled = !playing || !ready;
+  $('#input-hint').textContent = ready ? t('readyHint') : selectedColor === null ? t('inputHint') : t('paintHint')(studio.names()[selectedColor]);
   $('.keyboard-hint').innerHTML = t('keyboardHint').replace('1–4', `1–${colors}`);
   $('#result-panel').hidden = playing;
   $('#reveal-button').hidden = !playing;
@@ -298,11 +297,35 @@ function confirmAction(kind, action) {
   $('#confirm-dialog .secondary-button').focus();
 }
 
+const menu = $('#menu-dialog');
+const workspace = $('.workspace');
+const panels = $('.menu-panels');
+const sidebar = $('.sidebar');
+const guide = $('.guide');
+
+function placePanels() {
+  (pins.levels ? workspace : panels).prepend(sidebar);
+  (pins.guide ? workspace : panels).append(guide);
+}
+
+for (const key of Object.keys(pins)) {
+  const toggle = $('#pin-' + key);
+  toggle.checked = pins[key];
+  toggle.addEventListener('change', () => {
+    pins[key] = toggle.checked;
+    placePanels();
+    save();
+  });
+}
+placePanels();
+$('#menu-button').addEventListener('click', () => menu.showModal());
+
 $('#levels').addEventListener('click', event => {
   const button = event.target.closest('[data-level]');
   if (!button) return;
   const level = Number(button.dataset.level);
   if (level === round.level) return;
+  if (menu.open) menu.close();
   if (hasProgress()) confirmAction('switch', () => startRound(level));
   else startRound(level);
 });
@@ -315,7 +338,6 @@ $('#board').addEventListener('click', event => {
   if (button) paintSlot(Number(button.dataset.slot));
 });
 $('#check-button').addEventListener('click', check);
-$('#erase-button').addEventListener('click', erase);
 $('#new-game').addEventListener('click', () => hasProgress() ? confirmAction('reset', () => startRound()) : startRound());
 $('#play-again').addEventListener('click', () => startRound());
 $('#next-level').addEventListener('click', () => { if (round.level < LEVELS.length - 1) startRound(round.level + 1); });

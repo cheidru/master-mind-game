@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="384" height="384">
+  <filter id="granite" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency=".105" numOctaves="4" stitchTiles="stitch" seed="18"/>
+    <feColorMatrix values="1 0 0 0 0  1 0 0 0 0  1 0 0 0 0  0 0 0 0 1"/>
+    <feComponentTransfer result="crystals">
+      <feFuncR type="table" tableValues=".05 .08 .12 .20 .55 .73 .87 .48 .21 .87 .96"/>
+      <feFuncG type="table" tableValues=".03 .05 .08 .12 .19 .32 .49 .31 .12 .70 .87"/>
+      <feFuncB type="table" tableValues=".03 .05 .08 .10 .16 .25 .36 .31 .11 .61 .80"/>
+    </feComponentTransfer>
+    <feTurbulence type="fractalNoise" baseFrequency=".41" numOctaves="2" stitchTiles="stitch"/>
+    <feColorMatrix type="saturate" values="0"/>
+    <feBlend in2="crystals" mode="multiply"/>
+  </filter>
+  <path fill="#843e32" filter="url(#granite)" d="M0 0h384v384H0z"/>
+</svg>

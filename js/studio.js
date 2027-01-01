@@ -1,6 +1,6 @@
 import { setWand } from './wand.js';
 
-const themes = ['walnut', 'neon', 'cosmos', 'jade', 'arcade'];
+const themes = ['walnut', 'aztec', 'cyberpunk', 'office'];
 const sets = {
   metals: {
     ru: ['Сталь', 'Бронза', 'Серебро', 'Золото'],
@@ -26,7 +26,7 @@ const sets = {
 const labels = {
   ru: {
     design: 'Оформление', themes: 'Игровая доска', materials: 'Наборы материалов', tools: 'Материалы',
-    walnut: 'Старинные нарды', neon: 'Неон', cosmos: 'Космос', jade: 'Нефрит', arcade: 'Аркада',
+    walnut: 'Старинные нарды', aztec: 'Ацтека', cyberpunk: 'Киберпанк', office: 'Офис',
     metals: 'Металлы', stones: 'Минералы', crystal: 'Стекло', organic: 'Природные',
     doneStyle: 'Готово', install: 'Установить',
     installGuide: 'Откройте меню браузера и выберите «Установить приложение» или «Добавить на главный экран», если этот пункт доступен.',
@@ -35,7 +35,7 @@ const labels = {
   },
   en: {
     design: 'Appearance', themes: 'Game board', materials: 'Material sets', tools: 'Materials',
-    walnut: 'Old backgammon', neon: 'Neon', cosmos: 'Cosmos', jade: 'Jade', arcade: 'Arcade',
+    walnut: 'Old backgammon', aztec: 'Aztec', cyberpunk: 'Cyberpunk', office: 'Office',
     metals: 'Metals', stones: 'Minerals', crystal: 'Glass', organic: 'Natural',
     doneStyle: 'Done', install: 'Install',
     installGuide: 'Open the browser menu and choose “Install app” or “Add to Home screen” if available.',

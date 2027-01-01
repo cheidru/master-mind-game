@@ -23,7 +23,6 @@
     <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></symbol>
     <symbol id="i-cup" viewBox="0 0 24 24"><path d="M7 3h10v5a5 5 0 0 1-10 0zm0 2H3v3a4 4 0 0 0 5 4m9-7h4v3a4 4 0 0 1-5 4m-4 1v7m-4 0h8"/></symbol>
     <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
-    <symbol id="i-backspace" viewBox="0 0 24 24"><path d="M9 5h12v14H9l-7-7zM12 9l5 6m0-6-5 6"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
     <symbol id="i-style" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18h1a2 2 0 0 0 2-3c-1-2-1-4 2-4h1a4 4 0 0 0 3-5 10 10 0 0 0-9-6Z"/><circle cx="7" cy="12" r="1"/><circle cx="10" cy="8" r="1"/><circle cx="15" cy="8" r="1"/></symbol>
     <symbol id="i-install" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
@@ -32,6 +31,9 @@
   <header class="site-header">
     <h1><img class="brand" src="assets/img/wordmark.png" alt="Master Mind"></h1>
     <nav class="header-actions" aria-label="Настройки" data-label="settings">
+      <button id="menu-button" data-label="menu" aria-haspopup="dialog" aria-controls="menu-dialog">
+        <svg class="icon" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14"/></svg><span data-i18n="menu">Меню</span>
+      </button>
       <button id="style-button" data-label="design"><svg class="icon"><use href="#i-style"/></svg><span data-i18n="design"></span></button>
       <button id="install-button" data-label="install"><svg class="icon"><use href="#i-install"/></svg><span data-i18n="install"></span></button>
       <button class="help-button" id="help-button" data-label="how"><svg class="icon"><use href="#i-help"/></svg><span data-i18n="how">Как играть</span></button>
@@ -64,10 +66,15 @@
         <div class="secret-panel"><div class="secret-label"><svg class="icon"><use href="#i-lock"/></svg><span data-i18n="secret">Секретный код</span></div><div id="secret-pegs" class="secret-pegs"></div><span class="secret-note" id="secret-note" data-i18n="hidden">Пока это тайна</span></div>
         <div class="board-labels"><span data-i18n="attempts">ПОПЫТКИ</span><span data-i18n="feedback">СОВПАДЕНИЯ</span></div>
         <ol class="board" id="board" aria-label="Игровое поле" data-label="board"></ol>
-        <div class="feedback-legend"><span><i class="feedback-dot exact"></i><span data-i18n="exactShort">Материал и место</span></span><span><i class="feedback-dot misplaced"></i><span data-i18n="misplacedShort">Только материал</span></span></div>
+        <div class="feedback-legend">
+          <span><i class="feedback-dot exact"></i><span data-i18n="exactShort">Материал на месте</span></span>
+          <span><i class="feedback-dot misplaced"></i><span data-i18n="misplacedShort">Материал в другом месте</span></span>
+          <span><i class="feedback-dot"></i><span data-i18n="missShort">Нет совпадения</span></span>
+          <p data-i18n="feedbackNote">Порядок точек не указывает, какие ячейки совпали.</p>
+        </div>
         <section class="composer" id="composer" aria-labelledby="palette-title">
-          <div class="composer-heading"><h3 id="palette-title" data-i18n="palette">Выберите материал</h3><span id="fill-count"></span></div>
-          <div class="composer-controls"><div class="palette" id="palette" role="group" aria-labelledby="palette-title"></div><button class="erase-button icon-button" id="erase-button"><svg class="icon"><use href="#i-backspace"/></svg></button><button class="primary-button" id="check-button" disabled><span data-i18n="check">Проверить</span><svg class="icon"><use href="#i-arrow"/></svg></button></div>
+          <h3 id="palette-title" data-i18n="palette">Выберите материал</h3>
+          <div class="composer-controls"><div class="palette" id="palette" role="group" aria-labelledby="palette-title"></div><button class="primary-button" id="check-button" disabled><span data-i18n="check">Проверить</span><svg class="icon"><use href="#i-arrow"/></svg></button></div>
           <p class="input-hint" id="input-hint" data-i18n="inputHint">Выберите материал и нажмите на одну или несколько ячеек.</p>
         </section>
         <section class="result-panel" id="result-panel" hidden aria-labelledby="result-title"><div class="result-heading"><span class="result-symbol" id="result-symbol"></span><div><h3 id="result-title"></h3><p id="result-description"></p></div></div><div class="result-actions"><button class="primary-button" id="play-again" data-i18n="again">Сыграть ещё</button><button class="text-button" id="next-level" data-i18n="next">Следующий уровень →</button></div></section>
@@ -90,8 +97,20 @@
       </aside>
     </div>
   </main>
-  <footer class="site-footer"><span>© 2023–2026 <a href="https://github.com/cheidru">Igor Checheurov</a></span><span id="offline-status" role="status"></span><a href="https://rs.school/" target="_blank" rel="noreferrer">RS SCHOOL <span aria-hidden="true">↗</span></a></footer>
   <p class="sr-only" id="announcement" aria-live="polite" aria-atomic="true"></p>
+  <dialog id="menu-dialog" aria-labelledby="menu-title">
+    <div class="dialog-heading">
+      <h2 id="menu-title" data-i18n="menu">Меню</h2>
+      <button class="icon-button close-dialog" data-label="close"><svg class="icon"><use href="#i-close"/></svg></button>
+    </div>
+    <fieldset class="pin-options">
+      <legend data-i18n="pin"></legend>
+      <label><input type="checkbox" id="pin-levels"><span data-i18n="levelPanel"></span></label>
+      <label><input type="checkbox" id="pin-guide"><span data-i18n="guidePanel"></span></label>
+    </fieldset>
+    <p id="offline-status" role="status"></p>
+    <div class="menu-panels"></div>
+  </dialog>
   <dialog id="style-dialog" aria-labelledby="design-title">
     <div class="dialog-heading"><h2 id="design-title" data-i18n="design"></h2>
       <button class="icon-button close-dialog" data-label="close"><svg class="icon"><use href="#i-close"/></svg></button>

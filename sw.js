@@ -1,13 +1,13 @@
 // Bump the release when the app shell changes. Keep open rounds on the same release.
 const scope = self.registration.scope;
 const prefix = 'master-mind:' + scope + ':';
-const cacheName = prefix + '6';
+const cacheName = prefix + '12';
 const files = [
   './', './index.html', './style.css', './manifest.webmanifest',
   './js/index.js', './js/engine.mjs', './js/studio.js', './js/wand.js',
   './assets/fonts/Forum-Regular.ttf', './assets/fonts/Inter-Regular.ttf', './assets/audio/tap.ogg',
   ...['app-180.png', 'app-192.png', 'app-512.png', 'wordmark.png', 'walnut.webp',
-      'metals.webp', 'stones.webp', 'crystal.webp', 'organic.webp', 'wand.png', 'pointer.png'].map(name => './assets/img/' + name),
+      'metals.webp', 'stones.webp', 'crystal.webp', 'organic.webp', 'wand.png', 'red-granite.svg', 'aztec-reliefs.webp', 'aztec-frieze.webp'].map(name => './assets/img/' + name),
 ];
 const urls = new Set(files.map(file => new URL(file, scope).href));
 
