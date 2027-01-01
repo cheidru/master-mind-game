@@ -21,7 +21,7 @@ const STRINGS = {
     step3: 'Меняйте сочетание с учётом подсказок. У вас семь попыток.', example: 'НАПРИМЕР',
     exampleText: 'Два шарика на своих местах.<br>Ещё один — на другом.', feedbackNote: 'Порядок точек не связан с порядком материалов в коде.',
     welcome: 'ЗНАКОМЬТЕСЬ, MASTER MIND', helpTitle: 'Разгадайте код за 7 попыток',
-    helpIntro: 'Компьютер загадал сочетание материалов. Выберите шарик, затем нажмите на одну или несколько ячеек. Меняйте наборы в меню «Оформление». Номера шариков и подсказки сохранятся. Заполните ряд и нажмите «Проверить».',
+    helpIntro: 'Компьютер загадал сочетание материалов. Выберите шарик, затем нажмите на одну или несколько ячеек. Меняйте наборы в меню «Оформление». Попытки и подсказки сохранятся. Заполните ряд и нажмите «Проверить».',
     helpExact: 'Тёмная точка означает, что материал и позиция совпали.', helpMisplaced: 'Контурная точка означает, что материал есть в другом месте.',
     helpMiss: 'Серая точка: совпадения нет.', helpDuplicates: 'Материалы могут повторяться. Каждая точка учитывает только один шарик. Порядок подсказок не указывает на конкретную ячейку.',
     helpScore: 'Начните с разных материалов. Победа с первой попытки — 700 баллов, каждая следующая попытка уменьшает награду на 100.',
@@ -59,7 +59,7 @@ const STRINGS = {
     step3Title: 'Find the exact code', step3: 'Use the clues to refine your next guess. You have seven attempts.', example: 'FOR EXAMPLE',
     exampleText: 'Two marbles in the right place.<br>One more in a different place.', feedbackNote: 'The order of the dots does not match the order of materials in the code.',
     welcome: 'MEET MASTER MIND', helpTitle: 'Crack the code in 7 attempts',
-    helpIntro: 'The computer has picked a secret combination. Pick a material from the palette, then click one or more slots. Switch sets in Appearance. Marble numbers and clues stay the same. Complete the row and select “Check guess”.',
+    helpIntro: 'The computer has picked a secret combination. Pick a material from the palette, then click one or more slots. Switch sets in Appearance. Guesses and clues stay the same. Complete the row and select “Check guess”.',
     helpExact: 'Dark dot: right material, right position.', helpMisplaced: 'Hollow dot: right material, wrong position.', helpMiss: 'Gray dot: no match.',
     helpDuplicates: 'Materials can repeat. Each dot counts one material only. The order of the clues does not point to a particular slot.',
     helpScore: 'Try different materials to start. A first-guess win earns 700 points. Each additional attempt reduces the reward by 100.',
@@ -148,8 +148,8 @@ function pegMarkup(color, index, active, secret = false) {
   const filled = color !== null;
   const classes = `${secret ? 'secret-peg' : 'peg'}${filled ? ` filled color-${color}` : ''}${active && selected === index ? ' selected' : ''}`;
   const style = filled ? `style="--peg-color:var(--c${color})"` : '';
-  const content = filled ? `<span class="number">${color + 1}</span>` : secret ? '?' : '';
-  const colorName = filled ? `${studio.names()[color]} (${color + 1})` : t('empty');
+  const content = !filled && secret ? '?' : '';
+  const colorName = filled ? `${studio.names()[color]}` : t('empty');
   if (active) return `<button class="${classes}" ${style} data-slot="${index}" data-focus="slot-${index}" aria-label="${t('slot')(index + 1, colorName)}" aria-pressed="${selected === index}">${content}</button>`;
   return `<span class="${classes}" ${style} ${filled ? `aria-label="${colorName}"` : 'aria-hidden="true"'}>${content}</span>`;
 }
@@ -190,7 +190,7 @@ function render() {
   const board = $('#board');
   const currentRow = board.querySelector('.active') || board.querySelectorAll('.completed')[round.guesses.length - 1];
   board.scrollTop = currentRow ? Math.max(0, currentRow.offsetTop + currentRow.offsetHeight - board.clientHeight + 8) : 0;
-  $('#palette').innerHTML = Array.from({ length: colors }, (_, color) => `<button class="palette-button" data-color="${color}" data-focus="palette-${color}" aria-label="${studio.names()[color]} (${color + 1})" aria-pressed="${selectedColor === color}" style="--palette-color:var(--c${color})" title="${studio.names()[color]} · ${color + 1}"><span class="peg filled color-${color}" style="--peg-color:var(--c${color})" aria-hidden="true"><span class="number">${color + 1}</span></span>${selectedColor === color ? `<span class="palette-check">${icon('check')}</span>` : ''}</button>`).join('');
+  $('#palette').innerHTML = Array.from({ length: colors }, (_, color) => `<button class="palette-button" data-color="${color}" data-focus="palette-${color}" aria-label="${studio.names()[color]}" aria-pressed="${selectedColor === color}" style="--palette-color:var(--c${color})" title="${studio.names()[color]}"><span class="peg filled color-${color}" style="--peg-color:var(--c${color})" aria-hidden="true"></span></button>`).join('');
   $('#composer').hidden = !playing;
   $('#check-button').disabled = !playing || count !== positions;
   $('#erase-button').disabled = !playing || count === 0;

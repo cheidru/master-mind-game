@@ -28,19 +28,19 @@ const labels = {
     design: 'Оформление', themes: 'Игровая доска', materials: 'Наборы материалов', tools: 'Материалы',
     walnut: 'Старинные нарды', neon: 'Неон', cosmos: 'Космос', jade: 'Нефрит', arcade: 'Аркада',
     metals: 'Металлы', stones: 'Минералы', crystal: 'Стекло', organic: 'Природные',
-    wand: 'Волшебная палочка', doneStyle: 'Готово', install: 'Установить',
+    doneStyle: 'Готово', install: 'Установить',
     installGuide: 'Откройте меню браузера и выберите «Установить приложение» или «Добавить на главный экран», если этот пункт доступен.',
     appleGuide: 'На iPhone и iPad откройте игру в Safari и выберите «Поделиться» → «На экран Домой».',
-    offline: 'Доступно без сети', unavailable: 'Автономный режим недоступен', pick: 'Выберите материал',
+    offline: 'Доступно без сети', unavailable: 'Автономный режим недоступен',
   },
   en: {
     design: 'Appearance', themes: 'Game board', materials: 'Material sets', tools: 'Materials',
     walnut: 'Old backgammon', neon: 'Neon', cosmos: 'Cosmos', jade: 'Jade', arcade: 'Arcade',
     metals: 'Metals', stones: 'Minerals', crystal: 'Glass', organic: 'Natural',
-    wand: 'Magic wand', doneStyle: 'Done', install: 'Install',
+    doneStyle: 'Done', install: 'Install',
     installGuide: 'Open the browser menu and choose “Install app” or “Add to Home screen” if available.',
     appleGuide: 'On iPhone or iPad, open the game in Safari and choose Share → Add to Home Screen.',
-    offline: 'Available offline', unavailable: 'Offline mode unavailable', pick: 'Pick a material',
+    offline: 'Available offline', unavailable: 'Offline mode unavailable',
   },
 };
 
@@ -111,9 +111,7 @@ export function setupStudio(getLanguage, render) {
   buildOptions('#materials', 'material', strip);
   buildOptions('#quick-materials', 'material', marble, true);
 
-  for (const button of document.querySelectorAll('#style-button, #open-tools, .tool-button')) {
-    button.onclick = () => $('#style-dialog').showModal();
-  }
+  $('#style-button').onclick = () => $('#style-dialog').showModal();
   const names = () => sets[settings.material][getLanguage()];
 
   function update(selected) {
@@ -124,7 +122,7 @@ export function setupStudio(getLanguage, render) {
     for (const [name, value] of Object.entries(settings)) root.dataset[name] = value;
     colors.forEach((value, i) => root.style.setProperty('--c' + i, value));
     root.style.setProperty('--ink-color', colors[selected] ?? 'var(--accent)');
-    setWand(settings.material, selected).catch(() => { /* The CSS fallback keeps the wand visible. */ });
+    setWand(settings.material, selected).catch(() => { /* Keep the default cursor. */ });
     $('meta[name="theme-color"]').content = getComputedStyle(root).getPropertyValue('--bg').trim();
     document.querySelectorAll('[data-i18n]').forEach(el => {
       if (t(el.dataset.i18n)) el.textContent = t(el.dataset.i18n);
@@ -150,9 +148,6 @@ export function setupStudio(getLanguage, render) {
       }
     });
     $('#board-edition').textContent = t(settings.theme);
-    $('#tool-name').textContent = t(settings.material);
-    $('#material-name').textContent = names()[selected] ?? t('pick');
-    $('.tool-button').title = [t('wand'), t(settings.material), names()[selected] ?? t('pick')].join(' · ');
     if (offline) setOffline(offline);
   }
 

@@ -54,7 +54,7 @@ function draw(frame, strip, index, lit) {
   const target = small.getContext('2d');
   target.imageSmoothingQuality = 'high';
   target.drawImage(canvas, 0, 0, 64, 50);
-  return { icon: 'url(' + canvas.toDataURL() + ')', pointer: 'url(' + small.toDataURL() + ') 47 16, auto' };
+  return 'url(' + small.toDataURL() + ') 47 16, auto';
 }
 
 let current;
@@ -71,8 +71,6 @@ export async function setWand(set, index) {
   if (current !== id) return;
   const [normal, lit] = cursors.get(id);
   const style = document.documentElement.style;
-  style.setProperty('--wand', normal.icon);
-  style.setProperty('--wand-lit', lit.icon);
-  style.setProperty('--cursor', normal.pointer);
-  style.setProperty('--cursor-lit', lit.pointer);
+  style.setProperty('--cursor', normal);
+  style.setProperty('--cursor-lit', lit);
 }

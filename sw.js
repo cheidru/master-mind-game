@@ -1,7 +1,7 @@
 // Bump the release when the app shell changes. Keep open rounds on the same release.
 const scope = self.registration.scope;
 const prefix = 'master-mind:' + scope + ':';
-const cacheName = prefix + '5';
+const cacheName = prefix + '6';
 const files = [
   './', './index.html', './style.css', './manifest.webmanifest',
   './js/index.js', './js/engine.mjs', './js/studio.js', './js/wand.js',

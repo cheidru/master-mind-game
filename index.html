@@ -67,7 +67,7 @@
         <div class="feedback-legend"><span><i class="feedback-dot exact"></i><span data-i18n="exactShort">Материал и место</span></span><span><i class="feedback-dot misplaced"></i><span data-i18n="misplacedShort">Только материал</span></span></div>
         <section class="composer" id="composer" aria-labelledby="palette-title">
           <div class="composer-heading"><h3 id="palette-title" data-i18n="palette">Выберите материал</h3><span id="fill-count"></span></div>
-          <div class="composer-controls"><button class="tool-button" data-label="tools"><span class="instrument" aria-hidden="true"></span></button><div class="palette" id="palette" role="group" aria-labelledby="palette-title"></div><button class="erase-button icon-button" id="erase-button"><svg class="icon"><use href="#i-backspace"/></svg></button><button class="primary-button" id="check-button" disabled><span data-i18n="check">Проверить</span><svg class="icon"><use href="#i-arrow"/></svg></button></div>
+          <div class="composer-controls"><div class="palette" id="palette" role="group" aria-labelledby="palette-title"></div><button class="erase-button icon-button" id="erase-button"><svg class="icon"><use href="#i-backspace"/></svg></button><button class="primary-button" id="check-button" disabled><span data-i18n="check">Проверить</span><svg class="icon"><use href="#i-arrow"/></svg></button></div>
           <p class="input-hint" id="input-hint" data-i18n="inputHint">Выберите материал и нажмите на одну или несколько ячеек.</p>
         </section>
         <section class="result-panel" id="result-panel" hidden aria-labelledby="result-title"><div class="result-heading"><span class="result-symbol" id="result-symbol"></span><div><h3 id="result-title"></h3><p id="result-description"></p></div></div><div class="result-actions"><button class="primary-button" id="play-again" data-i18n="again">Сыграть ещё</button><button class="text-button" id="next-level" data-i18n="next">Следующий уровень →</button></div></section>
@@ -77,11 +77,6 @@
       <aside class="guide">
         <section class="studio">
           <h2 data-i18n="tools"></h2>
-          <button class="showcase" id="open-tools">
-            <span class="instrument" aria-hidden="true"></span>
-            <span><strong id="tool-name"></strong><small id="material-name"></small></span>
-            <svg class="icon"><use href="#i-arrow"/></svg>
-          </button>
           <div id="quick-materials" class="swatches" role="group" data-label="materials"></div>
         </section>
         <section class="rules">
